@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Taller de Dastiër | Reparación de Consolas y Notebooks</title>
+  <meta name="description" content="Laboratorio de microelectrónica y reparación de consolas PlayStation (PS3, PS4, PS5), joysticks y notebooks en Longchamps y Zona Sur." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            graphite: {
+              950: '#16161c',
+              900: '#1c1c23',
+              800: '#24242c',
+              700: '#2f2f3a',
+              600: '#3f3f4e',
+            },
+            brand: {
+              DEFAULT: '#ff6600',
+              hover: '#e65c00',
+              light: '#ff8533',
+              glow: 'rgba(255, 102, 0, 0.28)',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #16161c;
+      color: #f3f4f6;
+    }
+    .pcb-bg {
+      background-image:
+        radial-gradient(circle at 80% 20%, rgba(255, 102, 0, 0.16), transparent 45%),
+        radial-gradient(circle at 15% 80%, rgba(255, 102, 0, 0.08), transparent 40%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+    .card-hover {
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 102, 0, 0.65);
+      box-shadow: 0 12px 30px -10px rgba(255, 102, 0, 0.25);
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; }
+    }
+    .pulse-glow {
+      animation: pulseGlow 3s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand selection:text-white">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-graphite-950/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-brand to-orange-700 flex items-center justify-center shadow-lg shadow-brand/20">
+          <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-extrabold tracking-tight text-white text-base sm:text-lg block leading-none">
+            El Taller de <span class="text-brand">Dastiër</span>
+          </span>
+          <span class="text-[11px] font-mono text-gray-400 tracking-wider uppercase">Microelectrónica &amp; Consolas</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-300">
+        <a href="#servicios" class="hover:text-brand transition">Servicios</a>
+        <a href="#condiciones" class="hover:text-brand transition">Ingreso al Taller</a>
+        <a href="#catalogo" class="hover:text-brand transition">Catálogo</a>
+        <a href="#envios" class="hover:text-brand transition">Envíos</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button onclick="toggleCart()" class="relative p-2.5 rounded-lg bg-graphite-800 hover:bg-graphite-700 border border-white/10 text-gray-200 transition" aria-label="Abrir carrito">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span id="cart-badge" class="hidden absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-brand text-white text-[11px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <a href="https://wa.me/5491159752413?text=Hola%20Dasti%C3%ABr%2C%20quiero%20coordinar%20un%20turno%20para%20llevar%20un%20equipo%20a%20revisi%C3%B3n.%0A%E2%80%A2%20Equipo%20y%20modelo%3A%20%0A%E2%80%A2%20Falla%3A%20%0A%E2%80%A2%20%C2%BFFue%20abierto%20antes%3F%3A%20" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand hover:bg-brand-hover text-white text-sm font-semibold shadow-lg shadow-brand/25 transition">
+          <span>Agendar turno</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="pcb-bg relative overflow-hidden border-b border-white/10">
+    <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-25" viewBox="0 0 1200 600" fill="none">
+      <path d="M0 120 H220 L260 160 H480" stroke="#ff6600" stroke-width="1.5" />
+      <circle cx="480" cy="160" r="4" fill="#ff6600" />
+      <path d="M1200 440 H940 L890 390 H680" stroke="#ff6600" stroke-width="1.5" />
+      <circle cx="680" cy="390" r="4" fill="#ff6600" />
+      <path d="M140 600 V460 L190 410 V290" stroke="#525266" stroke-width="1.2" />
+      <circle cx="190" cy="290" r="3.5" fill="#525266" />
+    </svg>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24 relative z-10 grid lg:grid-cols-12 gap-12 items-center">
+      <!-- Left Copy -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-graphite-800/90 border border-brand/40 text-xs font-mono text-brand-light">
+          <span class="w-2 h-2 rounded-full bg-brand animate-ping"></span>
+          <span>LONGCHAMPS · ATENCIÓN CON TURNO PREVIO</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.12]">
+          Diagnóstico a nivel componente para <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand to-amber-400">Consolas y Notebooks</span>
+        </h1>
+
+        <p class="text-gray-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+          Reparación electrónica real bajo microscopio: PlayStation (PS3, PS4, PS5), placas madre de notebooks, puertos HDMI, fuentes y mantenimiento térmico profesional con garantía escrita.
+        </p>
+
+        <div class="flex flex-wrap gap-3.5 pt-2">
+          <a href="https://wa.me/5491159752413?text=Hola%20Dasti%C3%ABr%2C%20quiero%20coordinar%20para%20llevar%20un%20equipo%20a%20revisi%C3%B3n.%0A%E2%80%A2%20Equipo%20y%20modelo%3A%20%0A%E2%80%A2%20Falla%20que%20presenta%3A%20%0A%E2%80%A2%20%C2%BFFue%20abierto%20o%20revisado%20antes%3F%3A%20" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-brand hover:bg-brand-hover text-white font-bold text-sm sm:text-base shadow-xl shadow-brand/30 transition">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+            Coordinar revisión en taller
+          </a>
+          <a href="#catalogo" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-graphite-800 hover:bg-graphite-700 border border-white/15 text-white font-semibold text-sm sm:text-base transition">
+            Ver repuestos y equipos
+          </a>
+        </div>
+
+        <p class="text-xs text-gray-400 flex items-start gap-2 bg-graphite-900/80 border border-white/10 rounded-lg p-3 max-w-xl">
+          <span class="text-brand font-bold text-sm leading-none mt-0.5">ⓘ</span>
+          <span><strong class="text-gray-200">Importante:</strong> No pasamos presupuestos cerrados por mensaje sin abrir el equipo. Cada falla electrónica requiere medición en banco de trabajo antes de cotizar.</span>
+        </p>
+
+        <!-- Trust Metrics -->
+        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/10">
+          <div>
+            <p class="text-xl sm:text-2xl font-extrabold text-white font-mono">SMD / BGA</p>
+            <p class="text-xs text-gray-400">Microsoldadura de precisión</p>
+          </div>
+          <div>
+            <p class="text-xl sm:text-2xl font-extrabold text-brand font-mono">En Banco</p>
+            <p class="text-xs text-gray-400">Diagnóstico con instrumental</p>
+          </div>
+          <div>
+            <p class="text-xl sm:text-2xl font-extrabold text-white font-mono">Garantía</p>
+            <p class="text-xs text-gray-400">Respaldo en cada trabajo</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Visual: Custom SVG Technical Illustration -->
+      <div class="lg:col-span-5">
+        <div class="relative rounded-2xl bg-gradient-to-b from-graphite-800 to-graphite-950 border border-white/15 p-5 shadow-2xl">
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            </div>
+            <span class="text-[11px] font-mono text-gray-400">LAB_BENCH // TELEMETRÍA &amp; DIAGNÓSTICO</span>
+          </div>
+
+          <svg viewBox="0 0 460 320" class="w-full h-auto rounded-xl bg-[#131318] border border-white/5" fill="none">
+            <defs>
+              <radialGradient id="chipGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ff6600" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#ff6600" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="pcbBoard" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1e242b" />
+                <stop offset="100%" stop-color="#15191e" />
+              </linearGradient>
+            </defs>
+
+            <g stroke="#ffffff" stroke-opacity="0.04" stroke-width="1">
+              <line x1="0" y1="40" x2="460" y2="40" />
+              <line x1="0" y1="80" x2="460" y2="80" />
+              <line x1="0" y1="120" x2="460" y2="120" />
+              <line x1="0" y1="160" x2="460" y2="160" />
+              <line x1="0" y1="200" x2="460" y2="200" />
+              <line x1="0" y1="240" x2="460" y2="240" />
+              <line x1="0" y1="280" x2="460" y2="280" />
+              <line x1="60" y1="0" x2="60" y2="320" />
+              <line x1="120" y1="0" x2="120" y2="320" />
+              <line x1="180" y1="0" x2="180" y2="320" />
+              <line x1="240" y1="0" x2="240" y2="320" />
+              <line x1="300" y1="0" x2="300" y2="320" />
+              <line x1="360" y1="0" x2="360" y2="320" />
+              <line x1="420" y1="0" x2="420" y2="320" />
+            </g>
+
+            <rect x="42" y="34" width="376" height="252" rx="14" fill="url(#pcbBoard)" stroke="#38414d" stroke-width="2" />
+            <circle cx="58" cy="50" r="6" fill="#131318" stroke="#d97706" stroke-width="2" />
+            <circle cx="402" cy="50" r="6" fill="#131318" stroke="#d97706" stroke-width="2" />
+            <circle cx="58" cy="270" r="6" fill="#131318" stroke="#d97706" stroke-width="2" />
+            <circle cx="402" cy="270" r="6" fill="#131318" stroke="#d97706" stroke-width="2" />
+
+            <g stroke="#ff6600" stroke-width="2" stroke-linecap="round" opacity="0.85">
+              <path d="M185 130 H125 L105 110 H75" />
+              <path d="M185 145 H115 L95 165 H75" />
+              <path d="M185 160 H130 L110 185 H75" />
+              <path d="M275 130 H335 L355 110 H385" />
+              <path d="M275 145 H345 L365 165 H385" />
+              <path d="M275 160 H330 L350 185 H385" />
+              <path d="M215 105 V70 L195 55" />
+              <path d="M245 105 V70 L265 55" />
+              <path d="M215 195 V230 L195 250" />
+              <path d="M245 195 V230 L265 250" />
+            </g>
+
+            <g fill="#ff8533">
+              <circle cx="75" cy="110" r="3.5" />
+              <circle cx="75" cy="165" r="3.5" />
+              <circle cx="75" cy="185" r="3.5" />
+              <circle cx="385" cy="110" r="3.5" />
+              <circle cx="385" cy="165" r="3.5" />
+              <circle cx="385" cy="185" r="3.5" />
+            </g>
+
+            <circle cx="230" cy="150" r="88" fill="url(#chipGlow)" class="pulse-glow" />
+
+            <rect x="180" y="100" width="100" height="100" rx="8" fill="#24242c" stroke="#ff6600" stroke-width="2.5" />
+            <g fill="#d97706">
+              <rect x="192" y="110" width="8" height="4" rx="1" />
+              <rect x="206" y="110" width="8" height="4" rx="1" />
+              <rect x="246" y="110" width="8" height="4" rx="1" />
+              <rect x="260" y="110" width="8" height="4" rx="1" />
+              <rect x="192" y="186" width="8" height="4" rx="1" />
+              <rect x="206" y="186" width="8" height="4" rx="1" />
+              <rect x="246" y="186" width="8" height="4" rx="1" />
+              <rect x="260" y="186" width="8" height="4" rx="1" />
+            </g>
+            <rect x="202" y="122" width="56" height="56" rx="4" fill="#111116" stroke="#64748b" stroke-width="1.5" />
+            <text x="230" y="147" text-anchor="middle" fill="#ff6600" font-family="JetBrains Mono, monospace" font-size="10" font-weight="bold">DASTIËR</text>
+            <text x="230" y="161" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8">APU / EC</text>
+
+            <rect x="64" y="212" width="44" height="24" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
+            <text x="86" y="227" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="8">HDMI 2.1</text>
+
+            <rect x="344" y="208" width="22" height="22" rx="3" fill="#27272a" stroke="#ff6600" stroke-width="1.5" />
+            <rect x="372" y="208" width="22" height="22" rx="3" fill="#27272a" stroke="#ff6600" stroke-width="1.5" />
+            <text x="369" y="244" text-anchor="middle" fill="#9ca3af" font-family="JetBrains Mono, monospace" font-size="8">VRM 12V</text>
+
+            <rect x="145" y="246" width="170" height="30" rx="5" fill="#0f172a" stroke="#334155" stroke-width="1" />
+            <path d="M153 261 H172 L178 251 L186 271 L194 251 L202 261 H225 L231 251 L239 271 L247 251 L255 261 H307" stroke="#22c55e" stroke-width="1.8" fill="none" />
+          </svg>
+
+          <a href="https://www.youtube.com/@Dastier_77" target="_blank" rel="noopener" class="mt-4 flex items-center justify-between p-3 rounded-xl bg-graphite-900 hover:bg-graphite-700/80 border border-white/10 transition group">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-red-600/20 border border-red-500/40 flex items-center justify-center text-red-500">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-white group-hover:text-brand transition">Mirá reparaciones reales en YouTube</p>
+                <p class="text-[11px] font-mono text-gray-400">@Dastier_77 · Diagnósticos paso a paso</p>
+              </div>
+            </div>
+            <span class="text-xs font-semibold text-brand">Ver canal →</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section id="servicios" class="py-16 md:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+      <div>
+        <span class="text-xs font-mono uppercase tracking-widest text-brand">Especialidades del taller</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Servicios de Reparación</h2>
+      </div>
+      <p class="text-sm text-gray-400 max-w-md">
+        Trabajamos con instrumental de medición, fuente de laboratorio y microscopio trinocular para detectar el origen exacto de cada falla.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Service 1 -->
+      <div class="rounded-2xl bg-graphite-800/80 border border-white/10 p-6 card-hover flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-brand/15 border border-brand/30 flex items-center justify-center text-brand mb-5">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Consolas PlayStation (PS3 / PS4 / PS5)</h3>
+          <p class="text-sm text-gray-300 leading-relaxed mb-4">
+            Reemplazo de puertos HDMI dañados, reparación de fuentes internas, fallas de encendido, lectura de errores Syscon/UART y solución de sobrecalentamiento.
+          </p>
+        </div>
+        <a href="https://wa.me/5491159752413?text=Hola%20Dasti%C3%ABr%2C%20quiero%20agendar%20ingreso%20para%20revisar%20una%20consola.%0A%E2%80%A2%20Modelo%20(PS3%2FPS4%2FPS5)%3A%20%0A%E2%80%A2%20S%C3%ADntoma%20o%20falla%3A%20%0A%E2%80%A2%20%C2%BFFue%20abierta%20antes%3F%3A%20" target="_blank" rel="noopener" class="text-sm font-semibold text-brand hover:text-brand-light inline-flex items-center gap-1">
+          Agendar ingreso de consola →
+        </a>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="rounded-2xl bg-graphite-800/80 border border-white/10 p-6 card-hover flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-brand/15 border border-brand/30 flex items-center justify-center text-brand mb-5">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Placas Madre de Notebooks</h3>
+          <p class="text-sm text-gray-300 leading-relaxed mb-4">
+            Detección de cortocircuitos por inyección de tensión, reemplazo de MOSFETs, reprogramación de BIOS/EC, reparación de pin de carga y bisagras.
+          </p>
+        </div>
+        <a href="https://wa.me/5491159752413?text=Hola%20Dasti%C3%ABr%2C%20quiero%20agendar%20ingreso%20para%20revisar%20una%20notebook.%0A%E2%80%A2%20Marca%20y%20modelo%3A%20%0A%E2%80%A2%20S%C3%ADntoma%20o%20falla%3A%20%0A%E2%80%A2%20%C2%BFFue%20abierta%20antes%3F%3A%20" target="_blank" rel="noopener" class="text-sm font-semibold text-brand hover:text-brand-light inline-flex items-center gap-1">
+          Agendar ingreso de notebook →
+        </a>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="rounded-2xl bg-graphite-800/80 border border-white/10 p-6 card-hover flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-brand/15 border border-brand/30 flex items-center justify-center text-brand mb-5">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Joysticks &amp; Mantenimiento Térmico</h3>
+          <p class="text-sm text-gray-300 leading-relaxed mb-4">
+            Solución de drift en DualShock 4 y DualSense (analógicos y módulos Hall), cambio de flex/baterías, limpieza profunda y renovación de pasta y pads térmicos.
+          </p>
+        </div>
+        <a href="https://wa.me/5491159752413?text=Hola%20Dasti%C3%ABr%2C%20quiero%20coordinar%20turno%20para%20mantenimiento%20o%20joystick.%0A%E2%80%A2%20Equipo%3A%20%0A%E2%80%A2%20Detalle%3A%20" target="_blank" rel="noopener" class="text-sm font-semibold text-brand hover:text-brand-light inline-flex items-center gap-1">
+          Coordinar turno de mantenimiento →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW WE WORK / WORKSHOP CONDITIONS SECTION -->
+  <section id="condiciones" class="py-16 bg-graphite-900/70 border-y border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="mb-10">
+        <span class="text-xs font-mono uppercase tracking-widest text-brand">Transparencia y orden de trabajo</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Cómo funciona el ingreso al taller</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="rounded-2xl bg-graphite-800 border border-white/10 p-5 card-hover">
+          <span class="text-xs font-mono font-bold text-brand">PASO 01 // RECEPCIÓN</span>
+          <h3 class="font-bold text-white text-base mt-2">Turno previo por WhatsApp</h3>
+          <p class="text-xs text-gray-300 mt-2 leading-relaxed">
+            Coordinamos día y horario para recibir tu equipo en Longchamps y registrar la orden de ingreso con el detalle de la falla.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-graphite-800 border border-white/10 p-5 card-hover">
+          <span class="text-xs font-mono font-bold text-brand">PASO 02 // DIAGNÓSTICO</span>
+          <h3 class="font-bold text-white text-base mt-2">Medición real en banco</h3>
+          <p class="text-xs text-gray-300 mt-2 leading-relaxed">
+            Una falla de encendido o video puede tener múltiples causas. Abrimos y medimos la placa antes de pasar un presupuesto exacto.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-graphite-800 border border-white/10 p-5 card-hover">
+          <span class="text-xs font-mono font-bold text-brand">PASO 03 // APROBACIÓN</span>
+          <h3 class="font-bold text-white text-base mt-2">Vos decidís antes de reparar</h3>
+          <p class="text-xs text-gray-300 mt-2 leading-relaxed">
+            Te informamos qué componente falló y el costo final del trabajo. Solo avanzamos con la reparación si aprobás el presupuesto.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-graphite-800 border border-white/10 p-5 card-hover">
+          <span class="text-xs font-mono font-bold text-brand">PASO 04 // HISTORIAL</span>
+          <h3 class="font-bold text-white text-base mt-2">Equipos intervenidos</h3>
+          <p class="text-xs text-gray-300 mt-2 leading-relaxed">
+            Si el equipo ya fue abierto o manipulado en otro servicio técnico, avisanos al ingresar para evaluar daños previos en pistas o chips.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT CATALOG SECTION -->
+  <section id="catalogo" class="py-16 md:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+      <div>
+        <span class="text-xs font-mono uppercase tracking-widest text-brand">Insumos y equipos seleccionados</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Catálogo del Taller</h2>
+      </div>
+
+      <div class="flex flex-wrap gap-2" id="filter-buttons">
+        <button data-filter="todos" class="filter-btn active px-4 py-2 rounded-lg text-xs font-bold bg-brand text-white transition">Todos</button>
+        <button data-filter="repuestos" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-graphite-800 text-gray-300 hover:bg-graphite-700 transition">Repuestos &amp; Insumos</button>
+        <button data-filter="equipos" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-graphite-800 text-gray-300 hover:bg-graphite-700 transition">Equipos Testados</button>
+      </div>
+    </div>
+
+    <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- SHIPPING & DELIVERY SECTION -->
+  <section id="envios" class="py-16 bg-graphite-900/70 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="mb-10">
+        <span class="text-xs font-mono uppercase tracking-widest text-brand">Logística y entregas</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Formas de Entrega y Envío</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="rounded-2xl bg-graphite-800 border border-white/10 p-6">
+          <div class="w-10 h-10 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center font-bold mb-4">1</div>
+          <h3 class="font-bold text-white text-base mb-2">Punto de entrega en Longchamps</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">
+            Retiro sin cargo coordinando día y horario por WhatsApp. Podés abonar al retirar en efectivo o transferencia.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-graphite-800 border border-white/10 p-6">
+          <div class="w-10 h-10 rounded-lg bg-brand/15 border border-brand/30 text-brand flex items-center justify-center font-bold mb-4">2</div>
+          <h3 class="font-bold text-white text-base mb-2">Motomensajería Zona Sur y CABA</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">
+            Entregas en el día a Burzaco, Adrogué, Temperley, Lomas, Glew, Guernica y CABA mediante mensajería o Uber/Cabify Envíos con seguimiento.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-graphite-800 border border-white/10 p-6">
+          <div class="w-10 h-10 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-400 flex items-center justify-center font-bold mb-4">3</div>
+          <h3 class="font-bold text-white text-base mb-2">Envíos a todo el país</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">
+            Despachos por Correo Argentino o Andreani a sucursal o domicilio con embalaje antiestático y código de seguimiento.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-graphite-950 border-t border-white/10 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-400">
+      <div>
+        <span class="font-bold text-white">El Taller de <span class="text-brand">Dastiër</span></span> · Reparación de Consolas y Notebooks · Longchamps, Buenos Aires.
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="https://www.youtube.com/@Dastier_77" target="_blank" rel="noopener" class="hover:text-brand transition">YouTube</a>
+        <a href="https://wa.me/5491159752413" target="_blank" rel="noopener" class="hover:text-brand transition">WhatsApp: 11 5975-2413</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div id="cart-modal" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart()" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+    <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-graphite-900 border-l border-white/15 p-6 flex flex-col justify-between shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-white/10">
+          <h3 class="text-lg font-extrabold text-white">Tu Pedido</h3>
+          <button onclick="toggleCart()" class="p-2 rounded-lg bg-graphite-800 text-gray-300 hover:text-white">✕</button>
+        </div>
+        <div id="cart-items" class="mt-4 space-y-3 max-h-[60vh] overflow-y-auto pr-1"></div>
+      </div>
+
+      <div class="pt-4 border-t border-white/10 space-y-4">
+        <div class="flex items-center justify-between text-base font-bold text-white">
+          <span>Total estimado:</span>
+          <span id="cart-total" class="font-mono text-brand">$0</span>
+        </div>
+        <button onclick="sendWhatsAppOrder()" class="w-full py-3.5 rounded-xl bg-brand hover:bg-brand-hover text-white font-bold text-sm shadow-lg shadow-brand/25 transition">
+          Enviar pedido por WhatsApp
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const PHONE_NUMBER = "5491159752413";
+
+    const PRODUCTS = [
+      {
+        id: "hdmi-ps5",
+        name: "Puerto HDMI 2.1 Original PS5 / PS4",
+        category: "repuestos",
+        badge: "Nuevo",
+        price: 14500,
+        desc: "Conector HDMI reforzado de reemplazo para placas madre PlayStation. Ideal para reparación técnica.",
+        svg: `<svg viewBox="0 0 200 110" class="w-full h-full"><rect x="45" y="32" width="110" height="46" rx="6" fill="#27272a" stroke="#ff6600" stroke-width="2"/><path d="M60 46 H140 L132 64 H68 Z" fill="#111116" stroke="#94a3b8" stroke-width="1.5"/><rect x="74" y="52" width="52" height="4" fill="#ff8533"/></svg>`
+      },
+      {
+        id: "stick-hall",
+        name: "Par de Analógicos Electromagnéticos Hall (PS4/PS5)",
+        category: "repuestos",
+        badge: "Sin Drift",
+        price: 18000,
+        desc: "Módulos analógicos de efecto Hall de larga duración para eliminar definitivamente el drift en joysticks.",
+        svg: `<svg viewBox="0 0 200 110" class="w-full h-full"><circle cx="72" cy="55" r="24" fill="#24242c" stroke="#ff6600" stroke-width="2"/><circle cx="72" cy="55" r="10" fill="#ff6600"/><circle cx="128" cy="55" r="24" fill="#24242c" stroke="#ff6600" stroke-width="2"/><circle cx="128" cy="55" r="10" fill="#ff6600"/></svg>`
+      },
+      {
+        id: "pasta-termica",
+        name: "Kit Pasta Térmica Alto Rendimiento + Pads",
+        category: "repuestos",
+        badge: "Nuevo",
+        price: 16500,
+        desc: "Compuesto térmico de alta conductividad + pads para memorias y VRM de consolas y notebooks.",
+        svg: `<svg viewBox="0 0 200 110" class="w-full h-full"><rect x="40" y="46" width="90" height="18" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/><rect x="130" y="51" width="28" height="8" rx="2" fill="#ff6600"/><rect x="24" y="50" width="16" height="10" fill="#ff6600"/></svg>`
+      },
+      {
+        id: "fuente-ps4",
+        name: "Fuente Interna PS4 Slim / Fat Revisada",
+        category: "repuestos",
+        badge: "Testada en banco",
+        price: 65000,
+        desc: "Fuente original revisada con analizador de componentes LCR y probada bajo carga real con garantía.",
+        svg: `<svg viewBox="0 0 200 110" class="w-full h-full"><rect x="35" y="25" width="130" height="60" rx="6" fill="#1e242b" stroke="#ff6600" stroke-width="2"/><circle cx="72" cy="55" r="14" fill="#111116" stroke="#d97706" stroke-width="2"/><rect x="105" y="40" width="42" height="30" rx="3" fill="#27272a" stroke="#64748b"/></svg>`
+      },
+      {
+        id: "ds4-reacond",
+        name: "Joystick DualShock 4 Original Reacondicionado",
+        category: "equipos",
+        badge: "Garantía 90 días",
+        price: 58000,
+        desc: "Mando Sony original restaurado en laboratorio: batería controlada, flex nuevo y analógicos calibrados.",
+        svg: `<svg viewBox="0 0 200 110" class="w-full h-full"><path d="M50 42 C50 32, 150 32, 150 42 L162 76 C164 84, 150 88, 142 78 L128 64 H72 L58 78 C50 88, 36 84, 38 76 Z" fill="#24242c" stroke="#ff6600" stroke-width="2"/><circle cx="82" cy="54" r="7" fill="#111116" stroke="#ff8533"/><circle cx="118" cy="54" r="7" fill="#111116" stroke="#ff8533"/></svg>`
+      },
+      {
+        id: "ps3-slim-reacond",
+        name: "Consola PS3 Slim 500GB Mantenimiento Completo",
+        category: "equipos",
+        badge: "Testada en banco",
+        price: 185000,
+        desc: "Consola restaurada con limpieza interna, pasta térmica renovada, control de temperaturas y joystick.",
+        svg: `<svg viewBox="0 0 200 110" class="w-full h-full"><rect x="32" y="32" width="136" height="46" rx="6" fill="#1c1c23" stroke="#ff6600" stroke-width="2"/><line x1="32" y1="55" x2="168" y2="55" stroke="#ff6600" stroke-width="1.5"/><circle cx="152" cy="65" r="3" fill="#22c55e"/></svg>`
+      }
+    ];
+
+    let cart = JSON.parse(localStorage.getItem("dastier_cart") || "[]");
+
+    function formatARS(num) {
+      return "$" + num.toLocaleString("es-AR");
+    }
+
+    function renderProducts(filter = "todos") {
+      const grid = document.getElementById("products-grid");
+      const filtered = filter === "todos" ? PRODUCTS : PRODUCTS.filter(p => p.category === filter);
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="rounded-2xl bg-graphite-800 border border-white/10 overflow-hidden card-hover flex flex-col justify-between">
+          <div>
+            <div class="relative h-40 bg-[#131318] border-b border-white/10 p-4 flex items-center justify-center">
+              ${p.svg}
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md text-[11px] font-mono font-bold bg-graphite-900/90 border border-brand/40 text-brand-light">
+                ${p.badge}
+              </span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-bold text-white text-base leading-snug">${p.name}</h3>
+              <p class="text-xs text-gray-400 mt-2 leading-relaxed">${p.desc}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-3">
+            <span class="text-lg font-extrabold font-mono text-white">${formatARS(p.price)}</span>
+            <button onclick="addToCart('${p.id}')" class="px-4 py-2 rounded-lg bg-brand hover:bg-brand-hover text-white text-xs font-bold transition">
+              + Agregar
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      const item = PRODUCTS.find(p => p.id === id);
+      if (!item) return;
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
+      }
+      saveCart();
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function changeQty(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCart();
+      updateCartUI();
+    }
+
+    function saveCart() {
+      localStorage.setItem("dastier_cart", JSON.stringify(cart));
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById("cart-badge");
+      const container = document.getElementById("cart-items");
+      const totalEl = document.getElementById("cart-total");
+
+      const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalPrice = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+
+      if (totalQty > 0) {
+        badge.textContent = totalQty;
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+
+      totalEl.textContent = formatARS(totalPrice);
+
+      if (cart.length === 0) {
+        container.innerHTML = `<p class="text-sm text-gray-400 text-center py-10">Todavía no agregaste productos al pedido.</p>`;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="p-3 rounded-xl bg-graphite-800 border border-white/10 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold text-white">${item.name}</p>
+            <p class="text-xs font-mono text-brand mt-0.5">${formatARS(item.price * item.qty)}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="changeQty('${item.id}', -1)" class="w-7 h-7 rounded bg-graphite-700 text-white font-bold">-</button>
+            <span class="text-xs font-mono w-4 text-center">${item.qty}</span>
+            <button onclick="changeQty('${item.id}', 1)" class="w-7 h-7 rounded bg-graphite-700 text-white font-bold">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleCart(forceOpen = null) {
+      const modal = document.getElementById("cart-modal");
+      if (forceOpen === true) {
+        modal.classList.remove("hidden");
+      } else if (forceOpen === false) {
+        modal.classList.add("hidden");
+      } else {
+        modal.classList.toggle("hidden");
+      }
+    }
+
+    function sendWhatsAppOrder() {
+      if (cart.length === 0) return;
+      const lines = cart.map(i => `• ${i.qty}x ${i.name} (${formatARS(i.price * i.qty)})`);
+      const total = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+      const msg = `Hola Dastiër, te paso este pedido desde la web:\n\n${lines.join("\n")}\n\nTotal estimado: ${formatARS(total)}\n¿Coordinamos entrega/envío?`;
+      window.open(`https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.classList.remove("bg-brand", "text-white");
+          b.classList.add("bg-graphite-800", "text-gray-300");
+        });
+        btn.classList.remove("bg-graphite-800", "text-gray-300");
+        btn.classList.add("bg-brand", "text-white");
+        renderProducts(btn.dataset.filter);
+      });
+    });
+
+    renderProducts();
+    updateCartUI();
+  </script>
+
+  <!-- Cloudflare Web Analytics (Solo visible en tu panel privado de Cloudflare) -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "TU_TOKEN_AQUI"}'></script>
+</body>
+</html>
