@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Descargas | El Taller de Dastiër</title>
+  <meta name="description" content="Herramientas y proyectos gratuitos de taller compartidos por El Taller de Dastiër." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            graphite: {
+              950: '#16161c',
+              900: '#1c1c23',
+              800: '#24242c',
+              700: '#2f2f3a',
+              600: '#3f3f4e',
+            },
+            brand: {
+              DEFAULT: '#ff6600',
+              hover: '#e65c00',
+              light: '#ff8533',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #16161c;
+      color: #f3f4f6;
+    }
+    .card-hover {
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 102, 0, 0.65);
+      box-shadow: 0 12px 30px -10px rgba(255, 102, 0, 0.25);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand selection:text-white">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-graphite-950/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-brand to-orange-700 flex items-center justify-center shadow-lg shadow-brand/20">
+          <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-extrabold tracking-tight text-white text-base sm:text-lg block leading-none">
+            El Taller de <span class="text-brand">Dastiër</span>
+          </span>
+          <span class="text-[11px] font-mono text-gray-400 tracking-wider uppercase">Microelectrónica &amp; Consolas</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-300">
+        <a href="index.html#servicios" class="hover:text-brand transition">Servicios</a>
+        <a href="index.html#condiciones" class="hover:text-brand transition">Ingreso al Taller</a>
+        <a href="catalogo.html" class="hover:text-brand transition">Catálogo</a>
+        <a href="index.html#envios" class="hover:text-brand transition">Envíos</a>
+        <a href="descargas.html" class="text-brand font-semibold">Descargas</a>
+      </nav>
+
+      <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-graphite-800 hover:bg-graphite-700 border border-white/15 text-white text-sm font-semibold transition">
+        <span>Inicio</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- MAIN DOWNLOADS -->
+  <main class="py-14 md:py-20 max-w-6xl mx-auto px-4 sm:px-6 min-h-[70vh]">
+    <div class="mb-10">
+      <a href="index.html" class="text-xs font-mono text-gray-400 hover:text-brand transition">← Volver al inicio</a>
+      <span class="block text-xs font-mono uppercase tracking-widest text-brand mt-2">Aporte libre para la comunidad</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Descargas Gratuitas</h1>
+      <p class="text-sm text-gray-400 mt-2 max-w-2xl">
+        Proyectos y herramientas creadas en el banco de trabajo y compartidas gratis para técnicos y aficionados.
+      </p>
+    </div>
+
+    <div id="downloads-grid" class="grid md:grid-cols-2 gap-6"></div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-graphite-950 border-t border-white/10 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-400">
+      <div>
+        <span class="font-bold text-white">El Taller de <span class="text-brand">Dastiër</span></span> · Reparación de Consolas y Notebooks · Longchamps, Buenos Aires.
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="https://www.youtube.com/@Dastier_77" target="_blank" rel="noopener" class="hover:text-brand transition">YouTube</a>
+        <a href="https://wa.me/5491159752413" target="_blank" rel="noopener" class="hover:text-brand transition">WhatsApp: 11 5975-2413</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const DOWNLOADS = [
+      {
+        id: "psu-telemetry",
+        tag: "GRATIS · HERRAMIENTA DE BANCO",
+        version: "v1.0",
+        title: "PsuTelemetryApp + ESP32",
+        desc: "Aplicación y firmware para monitorear mediciones en tiempo real desde la fuente de banco con corte de protección y registro gráfico.",
+        image: "img/descargas/psu-telemetry.png",
+        url: "https://github.com/Dastier77/Telemetria_app"
+      },
+      {
+        id: "syscon-ps3",
+        tag: "GRATIS · DIAGNÓSTICO CONSOLAS",
+        version: "UART / GUI",
+        title: "Utilidad Syscon UART PS3",
+        desc: "Herramienta práctica para leer y consultar códigos de falla Syscon en placas de PlayStation 3 durante el diagnóstico.",
+        image: "img/descargas/syscon-ps3.png",
+        url: "https://github.com/Dastier77/Ps3_syscon_tool_AIO"
+      }
+    ];
+
+    function renderDownloadMedia(item) {
+      const fallback = `
+        <div class="w-full h-full flex flex-col items-center justify-center gap-2 text-center p-4 bg-[#131318]">
+          <span class="px-2.5 py-1 rounded bg-graphite-800 border border-white/10 text-[11px] font-mono text-brand-light">${item.version}</span>
+          <span class="text-xs font-mono text-gray-400">Vista previa del proyecto</span>
+        </div>
+      `;
+
+      if (!item.image) return fallback;
+
+      return `
+        <img
+          src="${item.image}"
+          alt="${item.title}"
+          loading="lazy"
+          class="w-full h-full object-cover"
+          onerror="this.parentElement.innerHTML = \`${fallback.replace(/`/g, "").replace(/"/g, "&quot;")}\`"
+        />
+      `;
+    }
+
+    document.getElementById("downloads-grid").innerHTML = DOWNLOADS.map(item => `
+      <article class="rounded-2xl bg-graphite-800 border border-white/10 overflow-hidden card-hover flex flex-col justify-between">
+        <div>
+          <div class="relative h-48 bg-[#131318] border-b border-white/10 overflow-hidden">
+            ${renderDownloadMedia(item)}
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[11px] font-mono font-bold bg-graphite-950/90 border border-brand/40 text-brand-light">
+              ${item.tag}
+            </span>
+          </div>
+
+          <div class="p-6">
+            <h2 class="text-xl font-bold text-white">${item.title}</h2>
+            <p class="text-sm text-gray-300 mt-2 leading-relaxed">${item.desc}</p>
+          </div>
+        </div>
+
+        <div class="px-6 pb-6 pt-3 border-t border-white/10 flex items-center justify-between gap-3">
+          <span class="text-xs font-mono text-gray-400">Uso libre · Sin costo</span>
+          <a href="${item.url}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-brand hover:bg-brand-hover text-white text-xs font-bold transition">
+            Descargar ↓
+          </a>
+        </div>
+      </article>
+    `).join("");
+  </script>
+
+</body>
+</html>

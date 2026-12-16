@@ -88,8 +88,9 @@
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-300">
         <a href="#servicios" class="hover:text-brand transition">Servicios</a>
         <a href="#condiciones" class="hover:text-brand transition">Ingreso al Taller</a>
-        <a href="#catalogo" class="hover:text-brand transition">Catálogo</a>
+        <a href="catalogo.html" class="hover:text-brand transition">Catálogo</a>
         <a href="#envios" class="hover:text-brand transition">Envíos</a>
+        <a href="descargas.html" class="hover:text-brand transition">Descargas</a>
       </nav>
 
       <div class="flex items-center gap-3">
@@ -139,7 +140,7 @@
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
             Coordinar revisión en taller
           </a>
-          <a href="#catalogo" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-graphite-800 hover:bg-graphite-700 border border-white/15 text-white font-semibold text-sm sm:text-base transition">
+          <a href="catalogo.html" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-graphite-800 hover:bg-graphite-700 border border-white/15 text-white font-semibold text-sm sm:text-base transition">
             Ver repuestos y equipos
           </a>
         </div>
@@ -357,7 +358,7 @@
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Cómo funciona el ingreso al taller</h2>
       </div>
 
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
         <div class="rounded-2xl bg-graphite-800 border border-white/10 p-5 card-hover">
           <span class="text-xs font-mono font-bold text-brand">PASO 01 // RECEPCIÓN</span>
           <h3 class="font-bold text-white text-base mt-2">Turno previo por WhatsApp</h3>
@@ -389,26 +390,32 @@
             Si el equipo ya fue abierto o manipulado en otro servicio técnico, avisanos al ingresar para evaluar daños previos en pistas o chips.
           </p>
         </div>
+
+        <div class="rounded-2xl bg-graphite-800 border border-white/10 p-5 card-hover">
+          <span class="text-xs font-mono font-bold text-brand">PASO 05 // A DISTANCIA</span>
+          <h3 class="font-bold text-white text-base mt-2">Envíos desde el interior o GBA</h3>
+          <p class="text-xs text-gray-300 mt-2 leading-relaxed">
+            Coordiná por WhatsApp antes de despachar: te guiamos con el embalaje, medimos en banco al recibir y te pasamos diagnóstico y presupuesto antes de reparar.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- PRODUCT CATALOG SECTION -->
+  <!-- CATALOG LINK SECTION -->
   <section id="catalogo" class="py-16 md:py-20 max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+    <div class="rounded-2xl bg-graphite-800 border border-white/10 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
       <div>
-        <span class="text-xs font-mono uppercase tracking-widest text-brand">Insumos y equipos seleccionados</span>
+        <span class="text-xs font-mono uppercase tracking-widest text-brand">Repuestos, insumos y equipos</span>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Catálogo del Taller</h2>
+        <p class="text-sm text-gray-300 mt-2 max-w-xl">
+          Explorá repuestos, insumos térmicos y equipos probados en banco, filtrá por categoría y armá tu pedido para retiro en Longchamps o envío.
+        </p>
       </div>
-
-      <div class="flex flex-wrap gap-2" id="filter-buttons">
-        <button data-filter="todos" class="filter-btn active px-4 py-2 rounded-lg text-xs font-bold bg-brand text-white transition">Todos</button>
-        <button data-filter="repuestos" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-graphite-800 text-gray-300 hover:bg-graphite-700 transition">Repuestos &amp; Insumos</button>
-        <button data-filter="equipos" class="filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-graphite-800 text-gray-300 hover:bg-graphite-700 transition">Equipos Testados</button>
-      </div>
+      <a href="catalogo.html" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-brand hover:bg-brand-hover text-white font-bold text-sm shrink-0 shadow-lg shadow-brand/25 transition">
+        <span>Abrir catálogo completo →</span>
+      </a>
     </div>
-
-    <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </section>
 
   <!-- SHIPPING & DELIVERY SECTION -->
@@ -447,6 +454,22 @@
     </div>
   </section>
 
+  <!-- DOWNLOADS LINK SECTION -->
+  <section id="descargas" class="py-16 md:py-20 max-w-6xl mx-auto px-4 sm:px-6 border-t border-white/10">
+    <div class="rounded-2xl bg-graphite-800 border border-white/10 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div>
+        <span class="text-xs font-mono uppercase tracking-widest text-brand">Aporte libre para técnicos y makers</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Descargas Gratuitas</h2>
+        <p class="text-sm text-gray-300 mt-2 max-w-xl">
+          Herramientas y proyectos desarrollados en el taller disponibles sin costo para la comunidad.
+        </p>
+      </div>
+      <a href="descargas.html" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-brand hover:bg-brand-hover text-white font-bold text-sm shrink-0 shadow-lg shadow-brand/25 transition">
+        <span>Ver descargas →</span>
+      </a>
+    </div>
+  </section>
+
   <!-- FOOTER -->
   <footer class="bg-graphite-950 border-t border-white/10 py-10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-400">
@@ -462,12 +485,12 @@
 
   <!-- CART DRAWER -->
   <div id="cart-modal" class="fixed inset-0 z-50 hidden">
-    <div onclick="toggleCart()" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
     <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-graphite-900 border-l border-white/15 p-6 flex flex-col justify-between shadow-2xl">
       <div>
         <div class="flex items-center justify-between pb-4 border-b border-white/10">
           <h3 class="text-lg font-extrabold text-white">Tu Pedido</h3>
-          <button onclick="toggleCart()" class="p-2 rounded-lg bg-graphite-800 text-gray-300 hover:text-white">✕</button>
+          <button onclick="toggleCart(false)" class="p-2 rounded-lg bg-graphite-800 text-gray-300 hover:text-white">✕</button>
         </div>
         <div id="cart-items" class="mt-4 space-y-3 max-h-[60vh] overflow-y-auto pr-1"></div>
       </div>
@@ -486,110 +509,10 @@
 
   <script>
     const PHONE_NUMBER = "5491159752413";
-
-    const PRODUCTS = [
-      {
-        id: "hdmi-ps5",
-        name: "Puerto HDMI 2.1 Original PS5 / PS4",
-        category: "repuestos",
-        badge: "Nuevo",
-        price: 14500,
-        desc: "Conector HDMI reforzado de reemplazo para placas madre PlayStation. Ideal para reparación técnica.",
-        svg: `<svg viewBox="0 0 200 110" class="w-full h-full"><rect x="45" y="32" width="110" height="46" rx="6" fill="#27272a" stroke="#ff6600" stroke-width="2"/><path d="M60 46 H140 L132 64 H68 Z" fill="#111116" stroke="#94a3b8" stroke-width="1.5"/><rect x="74" y="52" width="52" height="4" fill="#ff8533"/></svg>`
-      },
-      {
-        id: "stick-hall",
-        name: "Par de Analógicos Electromagnéticos Hall (PS4/PS5)",
-        category: "repuestos",
-        badge: "Sin Drift",
-        price: 18000,
-        desc: "Módulos analógicos de efecto Hall de larga duración para eliminar definitivamente el drift en joysticks.",
-        svg: `<svg viewBox="0 0 200 110" class="w-full h-full"><circle cx="72" cy="55" r="24" fill="#24242c" stroke="#ff6600" stroke-width="2"/><circle cx="72" cy="55" r="10" fill="#ff6600"/><circle cx="128" cy="55" r="24" fill="#24242c" stroke="#ff6600" stroke-width="2"/><circle cx="128" cy="55" r="10" fill="#ff6600"/></svg>`
-      },
-      {
-        id: "pasta-termica",
-        name: "Kit Pasta Térmica Alto Rendimiento + Pads",
-        category: "repuestos",
-        badge: "Nuevo",
-        price: 16500,
-        desc: "Compuesto térmico de alta conductividad + pads para memorias y VRM de consolas y notebooks.",
-        svg: `<svg viewBox="0 0 200 110" class="w-full h-full"><rect x="40" y="46" width="90" height="18" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/><rect x="130" y="51" width="28" height="8" rx="2" fill="#ff6600"/><rect x="24" y="50" width="16" height="10" fill="#ff6600"/></svg>`
-      },
-      {
-        id: "fuente-ps4",
-        name: "Fuente Interna PS4 Slim / Fat Revisada",
-        category: "repuestos",
-        badge: "Testada en banco",
-        price: 65000,
-        desc: "Fuente original revisada con analizador de componentes LCR y probada bajo carga real con garantía.",
-        svg: `<svg viewBox="0 0 200 110" class="w-full h-full"><rect x="35" y="25" width="130" height="60" rx="6" fill="#1e242b" stroke="#ff6600" stroke-width="2"/><circle cx="72" cy="55" r="14" fill="#111116" stroke="#d97706" stroke-width="2"/><rect x="105" y="40" width="42" height="30" rx="3" fill="#27272a" stroke="#64748b"/></svg>`
-      },
-      {
-        id: "ds4-reacond",
-        name: "Joystick DualShock 4 Original Reacondicionado",
-        category: "equipos",
-        badge: "Garantía 90 días",
-        price: 58000,
-        desc: "Mando Sony original restaurado en laboratorio: batería controlada, flex nuevo y analógicos calibrados.",
-        svg: `<svg viewBox="0 0 200 110" class="w-full h-full"><path d="M50 42 C50 32, 150 32, 150 42 L162 76 C164 84, 150 88, 142 78 L128 64 H72 L58 78 C50 88, 36 84, 38 76 Z" fill="#24242c" stroke="#ff6600" stroke-width="2"/><circle cx="82" cy="54" r="7" fill="#111116" stroke="#ff8533"/><circle cx="118" cy="54" r="7" fill="#111116" stroke="#ff8533"/></svg>`
-      },
-      {
-        id: "ps3-slim-reacond",
-        name: "Consola PS3 Slim 500GB Mantenimiento Completo",
-        category: "equipos",
-        badge: "Testada en banco",
-        price: 185000,
-        desc: "Consola restaurada con limpieza interna, pasta térmica renovada, control de temperaturas y joystick.",
-        svg: `<svg viewBox="0 0 200 110" class="w-full h-full"><rect x="32" y="32" width="136" height="46" rx="6" fill="#1c1c23" stroke="#ff6600" stroke-width="2"/><line x1="32" y1="55" x2="168" y2="55" stroke="#ff6600" stroke-width="1.5"/><circle cx="152" cy="65" r="3" fill="#22c55e"/></svg>`
-      }
-    ];
-
     let cart = JSON.parse(localStorage.getItem("dastier_cart") || "[]");
 
     function formatARS(num) {
-      return "$" + num.toLocaleString("es-AR");
-    }
-
-    function renderProducts(filter = "todos") {
-      const grid = document.getElementById("products-grid");
-      const filtered = filter === "todos" ? PRODUCTS : PRODUCTS.filter(p => p.category === filter);
-
-      grid.innerHTML = filtered.map(p => `
-        <article class="rounded-2xl bg-graphite-800 border border-white/10 overflow-hidden card-hover flex flex-col justify-between">
-          <div>
-            <div class="relative h-40 bg-[#131318] border-b border-white/10 p-4 flex items-center justify-center">
-              ${p.svg}
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md text-[11px] font-mono font-bold bg-graphite-900/90 border border-brand/40 text-brand-light">
-                ${p.badge}
-              </span>
-            </div>
-            <div class="p-5">
-              <h3 class="font-bold text-white text-base leading-snug">${p.name}</h3>
-              <p class="text-xs text-gray-400 mt-2 leading-relaxed">${p.desc}</p>
-            </div>
-          </div>
-          <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-3">
-            <span class="text-lg font-extrabold font-mono text-white">${formatARS(p.price)}</span>
-            <button onclick="addToCart('${p.id}')" class="px-4 py-2 rounded-lg bg-brand hover:bg-brand-hover text-white text-xs font-bold transition">
-              + Agregar
-            </button>
-          </div>
-        </article>
-      `).join("");
-    }
-
-    function addToCart(id) {
-      const item = PRODUCTS.find(p => p.id === id);
-      if (!item) return;
-      const existing = cart.find(c => c.id === id);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
-      }
-      saveCart();
-      updateCartUI();
-      toggleCart(true);
+      return "$" + Number(num || 0).toLocaleString("es-AR");
     }
 
     function changeQty(id, delta) {
@@ -597,12 +520,8 @@
       if (idx === -1) return;
       cart[idx].qty += delta;
       if (cart[idx].qty <= 0) cart.splice(idx, 1);
-      saveCart();
-      updateCartUI();
-    }
-
-    function saveCart() {
       localStorage.setItem("dastier_cart", JSON.stringify(cart));
+      updateCartUI();
     }
 
     function updateCartUI() {
@@ -661,19 +580,6 @@
       window.open(`https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach(b => {
-          b.classList.remove("bg-brand", "text-white");
-          b.classList.add("bg-graphite-800", "text-gray-300");
-        });
-        btn.classList.remove("bg-graphite-800", "text-gray-300");
-        btn.classList.add("bg-brand", "text-white");
-        renderProducts(btn.dataset.filter);
-      });
-    });
-
-    renderProducts();
     updateCartUI();
   </script>
 
