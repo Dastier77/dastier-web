@@ -151,6 +151,16 @@
 
   <script>
     const PHONE_NUMBER = "5491159752413";
+    // =========================================================================
+    // [TEMPORAL - BORRAR CUANDO SUBAS PRODUCTOS REALES]
+    // Mantiene oculto catalogo.json para que no aparezca nada que aún no tengas.
+    // Cuando cargues tus productos reales en catalogo.json, borrá desde acá
+    // hasta el cierre [FIN TEMPORAL] y descomentá el fetch("./catalogo.json").
+    // =========================================================================
+    const CATALOG_UNDER_CONSTRUCTION = true;
+    const CONSTRUCTION_MESSAGE = "En construccion muy pronto veras ofertones";
+    // [FIN TEMPORAL - BORRAR CUANDO SUBAS PRODUCTOS REALES]
+
     const ICONS = {
       hdmi: `<svg viewBox="0 0 200 110" class="w-full h-full"><rect x="45" y="32" width="110" height="46" rx="6" fill="#27272a" stroke="#ff6600" stroke-width="2"/><path d="M60 46 H140 L132 64 H68 Z" fill="#111116" stroke="#94a3b8" stroke-width="1.5"/><rect x="74" y="52" width="52" height="4" fill="#ff8533"/></svg>`,
       hall: `<svg viewBox="0 0 200 110" class="w-full h-full"><circle cx="72" cy="55" r="24" fill="#24242c" stroke="#ff6600" stroke-width="2"/><circle cx="72" cy="55" r="10" fill="#ff6600"/><circle cx="128" cy="55" r="24" fill="#24242c" stroke="#ff6600" stroke-width="2"/><circle cx="128" cy="55" r="10" fill="#ff6600"/></svg>`,
@@ -206,7 +216,37 @@
       renderProducts();
     }
 
+    // [TEMPORAL - BORRAR CUANDO SUBAS PRODUCTOS REALES]
+    function renderUnderConstruction() {
+      const grid = document.getElementById("products-grid");
+      grid.innerHTML = `
+        <div class="col-span-full rounded-2xl bg-graphite-800 border border-brand/40 p-8 sm:p-12 text-center space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-mono font-bold bg-brand/15 border border-brand/35 text-brand-light">
+            PRÓXIMAMENTE
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+            ${CONSTRUCTION_MESSAGE}
+          </h2>
+          <p class="text-sm text-gray-300 max-w-lg mx-auto leading-relaxed">
+            Estamos preparando el listado de repuestos, insumos y equipos probados en banco. Si buscás algo en particular, consultanos directo por WhatsApp.
+          </p>
+          <div class="pt-2">
+            <a href="https://wa.me/${PHONE_NUMBER}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand hover:bg-brand-hover text-white text-sm font-bold transition">
+              Consultar por WhatsApp →
+            </a>
+          </div>
+        </div>
+      `;
+    }
+    // [FIN TEMPORAL - BORRAR CUANDO SUBAS PRODUCTOS REALES]
+
     function renderProducts(filter = currentFilter) {
+      // [TEMPORAL - BORRAR ESTAS 4 LÍNEAS CUANDO SUBAS PRODUCTOS REALES]
+      if (CATALOG_UNDER_CONSTRUCTION) {
+        renderUnderConstruction();
+        return;
+      }
+
       currentFilter = filter;
       const grid = document.getElementById("products-grid");
       const filtered = filter === "todos" ? PRODUCTS : PRODUCTS.filter(p => p.category === filter);
@@ -322,18 +362,28 @@
       });
     });
 
-    fetch("./catalogo.json")
-      .then(res => {
-        if (!res.ok) throw new Error("No se pudo cargar catalogo.json");
-        return res.json();
-      })
-      .then(data => {
-        PRODUCTS = Array.isArray(data) ? data : [];
-        renderProducts();
-      })
-      .catch(() => {
-        document.getElementById("products-grid").innerHTML = `<p class="text-sm text-amber-400 col-span-full py-8">No se pudo cargar catalogo.json. Verificá que exista en la raíz del sitio o abrí la web desde un servidor / GitHub Pages.</p>`;
-      });
+    // =========================================================================
+    // [TEMPORAL] Mientras CATALOG_UNDER_CONSTRUCTION sea true, no lee catalogo.json
+    // ni muestra artículos que todavía no tengas. Cuando subas productos reales,
+    // borrá el bloque "if (CATALOG_UNDER_CONSTRUCTION) { ... } else {" y dejá
+    // solo el fetch("./catalogo.json") y su cierre final.
+    // =========================================================================
+    if (CATALOG_UNDER_CONSTRUCTION) {
+      renderUnderConstruction();
+    } else {
+      fetch("./catalogo.json")
+        .then(res => {
+          if (!res.ok) throw new Error("No se pudo cargar catalogo.json");
+          return res.json();
+        })
+        .then(data => {
+          PRODUCTS = Array.isArray(data) ? data : [];
+          renderProducts();
+        })
+        .catch(() => {
+          document.getElementById("products-grid").innerHTML = `<p class="text-sm text-amber-400 col-span-full py-8">No se pudo cargar catalogo.json. Verificá que exista en la raíz del sitio o abrí la web desde un servidor / GitHub Pages.</p>`;
+        });
+    }
 
     updateCartUI();
   </script>
