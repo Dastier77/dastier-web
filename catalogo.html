@@ -113,14 +113,103 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="bg-graphite-950 border-t border-white/10 py-10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-400">
-      <div>
-        <span class="font-bold text-white">El Taller de <span class="text-brand">Dastiër</span></span> · Reparación de Consolas y Notebooks · Longchamps, Buenos Aires.
+  <footer class="bg-graphite-950 border-t border-white/10 mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 text-sm text-gray-400">
+      <!-- Columna 1: Identidad y contacto -->
+      <div class="space-y-3">
+        <p class="text-base font-extrabold text-white">
+          El Taller de <span class="text-brand">Dastiër</span>
+        </p>
+        <p class="leading-relaxed">
+          Microelectrónica y reparación a nivel componente para consolas PlayStation, joysticks y notebooks.
+        </p>
+        <p class="text-xs font-mono text-gray-300">
+          Ángel Carrana 1725 · Longchamps, Bs. As.
+        </p>
+        <div>
+          <a
+            href="https://wa.me/5491159752413?text=Hola%20Dasti%C3%ABr%2C%20quiero%20consultar%20por%20una%20reparaci%C3%B3n."
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center gap-1.5 font-semibold text-brand hover:text-brand-light transition"
+          >
+            <span>WhatsApp: 11 5975-2413</span>
+            <span>→</span>
+          </a>
+        </div>
       </div>
-      <div class="flex items-center gap-5">
-        <a href="https://www.youtube.com/@Dastier_77" target="_blank" rel="noopener" class="hover:text-brand transition">YouTube</a>
-        <a href="https://wa.me/5491159752413" target="_blank" rel="noopener" class="hover:text-brand transition">WhatsApp: 11 5975-2413</a>
+
+      <!-- Columna 2: Servicios y secciones -->
+      <div>
+        <p class="text-xs font-mono uppercase tracking-wider text-white font-semibold mb-3">
+          Servicios y web
+        </p>
+        <ul class="space-y-2">
+          <li><a href="index.html#servicios" class="hover:text-brand transition">Consolas PlayStation</a></li>
+          <li><a href="index.html#servicios" class="hover:text-brand transition">Placas madre de notebooks</a></li>
+          <li><a href="index.html#servicios" class="hover:text-brand transition">Joysticks y mantenimiento</a></li>
+          <li><a href="index.html#condiciones" class="hover:text-brand transition">Ingreso al taller</a></li>
+          <li><a href="catalogo.html" class="hover:text-brand transition">Catálogo</a></li>
+          <li><a href="descargas.html" class="hover:text-brand transition">Descargas gratuitas</a></li>
+        </ul>
+      </div>
+
+      <!-- Columna 3: Redes y canal -->
+      <div>
+        <p class="text-xs font-mono uppercase tracking-wider text-white font-semibold mb-3">
+          Canales y redes
+        </p>
+        <ul class="space-y-2">
+          <li>
+            <a href="https://www.youtube.com/@Dastier_77" target="_blank" rel="noopener" class="hover:text-brand transition">
+              YouTube (@Dastier_77)
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/dastier_77/" target="_blank" rel="noopener" class="hover:text-brand transition">
+              Instagram (@dastier_77)
+            </a>
+          </li>
+          <li>
+            <a href="https://www.tiktok.com/@dastier_77" target="_blank" rel="noopener" class="hover:text-brand transition">
+              TikTok (@dastier_77)
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Columna 4: Minimapa de Ángel Carrana 1725 y envíos -->
+      <div class="space-y-3">
+        <p class="text-xs font-mono uppercase tracking-wider text-white font-semibold">
+          Ubicación · Longchamps
+        </p>
+        <p class="text-xs leading-relaxed">
+          Ángel Carrana 1725, Longchamps · Atención con turno previo y envíos.
+        </p>
+        <div class="overflow-hidden rounded-xl border border-white/10 bg-graphite-900">
+          <iframe
+            src="https://www.google.com/maps?q=Angel+Carrana+1725,Longchamps,Provincia+de+Buenos+Aires,Argentina&output=embed"
+            title="Mapa de Ángel Carrana 1725, Longchamps"
+            class="w-full h-36 border-0 grayscale contrast-110 invert-[0.9] hue-rotate-180 opacity-90"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Angel+Carrana+1725+Longchamps+Buenos+Aires"
+          target="_blank"
+          rel="noopener"
+          class="inline-block text-xs font-mono text-brand hover:text-brand-light transition"
+        >
+          Abrir en Google Maps →
+        </a>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 py-4 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
+        <span>© 2026 El Taller de Dastiër · Ángel Carrana 1725, Longchamps.</span>
+        <span class="font-mono">www.dastier.com.ar</span>
       </div>
     </div>
   </footer>
@@ -346,7 +435,12 @@
       if (cart.length === 0) return;
       const lines = cart.map(i => `• ${i.qty}x ${i.name} (${formatARS(i.price * i.qty)})`);
       const total = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
-      const msg = `Hola Dastiër, te paso este pedido desde la web:\n\n${lines.join("\n")}\n\nTotal estimado: ${formatARS(total)}\n¿Coordinamos entrega/envío?`;
+      const msg = `Hola Dastiër, te paso este pedido desde la web:
+
+${lines.join("")}
+
+Total estimado: ${formatARS(total)}
+¿Coordinamos entrega/envío?`;
       window.open(`https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
@@ -388,4 +482,5 @@
     updateCartUI();
   </script>
 </body>
+
 </html>

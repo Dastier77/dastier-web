@@ -1,62 +1,46 @@
 [
   {
-    "id": "hdmi-ps5",
-    "name": "Puerto HDMI 2.1 Original PS5 / PS4",
-    "category": "repuestos",
-    "badge": "Nuevo",
-    "price": 14500,
-    "desc": "Conector HDMI reforzado de reemplazo para placas madre PlayStation. Ideal para reparación técnica.",
-    "iconKey": "hdmi",
-    "images": []
-  },
-  {
-    "id": "stick-hall",
-    "name": "Par de Analógicos Electromagnéticos Hall (PS4/PS5)",
-    "category": "repuestos",
-    "badge": "Sin Drift",
-    "price": 18000,
-    "desc": "Módulos analógicos de efecto Hall de larga duración para eliminar definitivamente el drift en joysticks.",
-    "iconKey": "hall",
-    "images": []
-  },
-  {
-    "id": "pasta-termica",
-    "name": "Kit Pasta Térmica Alto Rendimiento + Pads",
-    "category": "repuestos",
-    "badge": "Nuevo",
-    "price": 16500,
-    "desc": "Compuesto térmico de alta conductividad + pads para memorias y VRM de consolas y notebooks.",
-    "iconKey": "thermal",
-    "images": []
-  },
-  {
-    "id": "fuente-ps4",
-    "name": "Fuente Interna PS4 Slim / Fat Revisada",
-    "category": "repuestos",
-    "badge": "Testada en banco",
-    "price": 65000,
-    "desc": "Fuente original revisada con analizador de componentes LCR y probada bajo carga real con garantía.",
-    "iconKey": "psu",
-    "images": []
-  },
-  {
-    "id": "ds4-reacond",
-    "name": "Joystick DualShock 4 Original Reacondicionado",
+    "id": "ds4-v2-original-01",
     "category": "equipos",
-    "badge": "Garantía 90 días",
-    "price": 58000,
-    "desc": "Mando Sony original restaurado en laboratorio: batería controlada, flex nuevo y analógicos calibrados.",
-    "iconKey": "ds4",
-    "images": []
+    "badge": "Reacondicionado",
+    "name": "DualShock 4 V2 Original",
+    "price": 45000,
+    "desc": "Mando original revisado en el banco y calibrado, listo para usar.",
+    "details": "Reacondicionado en taller · Probado en banco, batería verificada y sticks calibrados.",
+    "images": [
+      "img/catalogo/ds4-frente.png",
+      "img/catalogo/ds4-reverso.png",
+      "img/catalogo/ds4-placa.png"
+    ],
+    "youtubeUrl": "https://www.youtube.com/watch?v=TU_VIDEO_ID"
   },
   {
-    "id": "ps3-slim-reacond",
-    "name": "Consola PS3 Slim 500GB Mantenimiento Completo",
+    "id": "puerto-hdmi-ps5-01",
+    "category": "repuestos",
+    "badge": "Repuesto nuevo",
+    "name": "Conector HDMI de reemplazo",
+    "price": 12000,
+    "desc": "Repuesto nuevo para reparación de salida de video.",
+    "details": "Sin video asociado · Consultar compatibilidad exacta por modelo antes de comprar.",
+    "images": [
+      "img/catalogo/hdmi-1.png"
+    ],
+    "youtubeUrl": ""
+  },
+  
+  {
+    "id": "mando-jdm-055-01",
     "category": "equipos",
-    "badge": "Testada en banco",
-    "price": 185000,
-    "desc": "Consola restaurada con limpieza interna, pasta térmica renovada, control de temperaturas y joystick.",
-    "iconKey": "ps3",
-    "images": []
+    "badge": "Reacondicionado",
+    "name": "Mando DualShock 4 JDM-055",
+    "stock": 2,
+    "price": 45000,
+    "desc": "Mando original placa JDM-055 revisado en el banco y probado.",
+    "details": "Placa JDM-055 probada en banco · 2 unidades disponibles en taller.",
+    "images": [
+      "img/catalogo/jdm055-1.png",
+      "img/catalogo/jdm055-2.png"
+    ],
+    "youtubeUrl": "https://www.youtube.com/watch?v=TU_VIDEO_ID"
   }
 ]
